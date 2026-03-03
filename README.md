@@ -1,4 +1,4 @@
-# bevy_rt_lidar (workspace)
+# Zenoh RT LiDAR
 
 This repository contains a split architecture for ray-traced sensors:
 
