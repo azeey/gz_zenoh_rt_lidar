@@ -102,32 +102,7 @@ Expected behavior:
 
 ---
 
-## 5) Functional test checklist
-
-Run these checks after both processes are up:
-
-1. **Scene initialization**
-	- Consumer prints `Processing scene init...` and `Scene built: ...`.
-
-2. **Depth + lidar output present**
-	- Gazebo shows depth image topic activity.
-	- Lidar point cloud topic is active.
-
-3. **Dynamic scene changes**
-	- Move or add/remove visual entities in world.
-	- Verify consumer continues rendering updated geometry.
-
-4. **Frame synchronization**
-	- Gazebo reports completed frame round trips.
-	- No repeated timeout warnings under normal load.
-
-5. **Backpressure behavior**
-	- If overloaded, consumer may log `Skipped N stale update(s)`.
-	- This is expected: stale transform frames are dropped, newest frame is prioritized.
-
----
-
-## 6) Optional ROS 2 bridge test
+## 5) ROS 2 bridge test
 
 If `ros_gz_bridge` is installed:
 
@@ -149,64 +124,4 @@ Then visualize in RViz2 if desired.
 
 > Note: `demo_bridge.launch.py` launches Gazebo + bridge nodes. The Rust consumer should still be running as a separate process.
 
----
 
-## 7) Performance test recipe
-
-### 7.1 Quick benchmark capture
-
-```bash
-cd gz_wgpu_rt_lidar
-source install/setup.bash
-timeout 12s gz sim -s -r -v3 examples/demo.sdf > /tmp/gz_bench.log 2>&1 || true
-```
-
-And in consumer terminal, collect periodic timing logs.
-
-### 7.2 Compare total vs isolated GPU time (Rust side)
-
-Consumer logs include:
-
-- `total ...`: full per-frame processing time
-- `gpu ...`: isolated time inside GPU render calls
-- `overhead ...`: packing/publish/bookkeeping time
-
-Use these numbers to determine if bottleneck is GPU kernel time or IPC/serialization overhead.
-
----
-
-## 8) Common issues and fixes
-
-### Consumer not receiving scene data
-
-- Ensure both processes are running.
-- Ensure consumer started before or near Gazebo startup.
-- Check key expressions are unchanged (`rt_lidar/scene/*`, `rt_lidar/render/*`).
-
-### Very high render time
-
-- Check consumer startup GPU line.
-- If it reports `llvmpipe`, rendering is software fallback (slow).
-- Install/use correct GPU driver and verify hardware acceleration.
-
-### Gazebo plugin not found
-
-- Re-run `source gz_wgpu_rt_lidar/install/setup.bash` in the same terminal.
-
-### Bridge topics missing
-
-- Confirm `ros_gz_bridge` installed.
-- Confirm launch file is running and topic names match sensor config.
-
----
-
-## 9) Minimal smoke test script (manual)
-
-1. Build Rust + C++.
-2. Start consumer.
-3. Start `gz sim examples/demo.sdf`.
-4. Confirm scene init and periodic frame logs on consumer.
-5. Confirm round-trip logs on Gazebo side.
-6. Stop both with `Ctrl+C`.
-
-If all 6 pass, integration is healthy.
