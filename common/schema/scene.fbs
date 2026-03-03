@@ -1,0 +1,152 @@
+// Copyright (C) 2025 Arjo Chakravarty, Shashank Rao
+// Licensed under the Apache License, Version 2.0
+
+namespace scene;
+
+// 3D Vector for positions
+struct Vec3 {
+  x: float;
+  y: float;
+  z: float;
+}
+
+// Quaternion for rotations (x, y, z, w)
+struct Quat {
+  x: float;
+  y: float;
+  z: float;
+  w: float;
+}
+
+// Represents a single vertex in a mesh
+struct Vertex {
+  x: float;
+  y: float;
+  z: float;
+}
+
+// Mesh asset definition - sent once during scene initialization
+table MeshAsset {
+  asset_id: uint32;
+  vertices: [Vertex];
+  indices: [uint16];
+}
+
+// Entity transform update - sent every frame for dynamic objects
+table EntityUpdate {
+  entity_id: uint64;           // Gazebo Entity ID
+  instance_index: uint32;      // RT scene instance index
+  asset_mesh_index: uint32;    // Which mesh asset this instance uses
+  position: Vec3;
+  rotation: Quat;
+}
+
+// Sensor configuration for depth camera
+table DepthCameraConfig {
+  entity_id: uint64;
+  topic_name: string;
+  parent_frame_id: string;
+  width: uint32;
+  height: uint32;
+  horizontal_fov: float;
+  near_clip: float;
+  far_clip: float;
+}
+
+// Sensor configuration for LiDAR
+table LidarConfig {
+  entity_id: uint64;
+  topic_name: string;
+  parent_frame_id: string;
+  num_lasers: uint32;
+  num_steps: uint32;
+  min_vertical_angle: float;
+  max_vertical_angle: float;
+  step_vertical_angle: float;
+  min_horizontal_angle: float;
+  max_horizontal_angle: float;
+  step_horizontal_angle: float;
+  min_range: float;
+  max_range: float;
+}
+
+// Sensor type enum
+enum SensorType : byte {
+  DepthCamera = 0,
+  Lidar = 1
+}
+
+// Render request for a sensor
+table RenderRequest {
+  entity_id: uint64;
+  sensor_type: SensorType;
+  position: Vec3;
+  rotation: Quat;
+  sim_time_sec: int64;
+  sim_time_nsec: uint32;
+  parent_frame_id: string;
+}
+
+// Scene initialization message - sent once at startup
+table SceneInit {
+  meshes: [MeshAsset];
+  instances: [EntityUpdate];
+  depth_cameras: [DepthCameraConfig];
+  lidars: [LidarConfig];
+}
+
+// Scene update message - sent every simulation step
+table SceneUpdate {
+  frame_id: uint64;            // Monotonic frame counter
+  sim_time_sec: int64;         // Simulation time seconds
+  sim_time_nsec: uint32;       // Simulation time nanoseconds
+  entity_updates: [EntityUpdate];
+  render_requests: [RenderRequest];
+}
+
+// Command to add/remove entities at runtime
+enum SceneCommandType : byte {
+  AddMesh = 0,
+  RemoveMesh = 1,
+  AddInstance = 2,
+  RemoveInstance = 3,
+  AddSensor = 4,
+  RemoveSensor = 5,
+  RebuildScene = 6
+}
+
+table SceneCommand {
+  command_type: SceneCommandType;
+  mesh: MeshAsset;             // For AddMesh
+  instance: EntityUpdate;      // For AddInstance/RemoveInstance
+  depth_camera: DepthCameraConfig;  // For AddSensor (camera)
+  lidar: LidarConfig;          // For AddSensor (lidar)
+  entity_id: uint64;           // For Remove commands
+}
+
+// Rendered depth frame payload from Rust consumer back to Gazebo plugin
+table DepthFrame {
+  entity_id: uint64;
+  sim_time_sec: int64;
+  sim_time_nsec: uint32;
+  topic_name: string;
+  parent_frame_id: string;
+  width: uint32;
+  height: uint32;
+  data_mm: [uint16];
+  frame_id: uint64;             // Matches SceneUpdate.frame_id for round-trip tracking
+}
+
+// Rendered lidar point cloud payload from Rust consumer back to Gazebo plugin
+table LidarFrame {
+  entity_id: uint64;
+  sim_time_sec: int64;
+  sim_time_nsec: uint32;
+  topic_name: string;
+  parent_frame_id: string;
+  points_xyzi: [float];  // packed x,y,z,intensity per point
+  frame_id: uint64;             // Matches SceneUpdate.frame_id for round-trip tracking
+}
+
+// Root types for different topics
+root_type SceneUpdate;
