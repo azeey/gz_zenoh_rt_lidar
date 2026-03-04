@@ -109,3 +109,14 @@ install(DIRECTORY examples/
 # Install the schema so other packages can find it if needed
 install(FILES ${FBS_SCHEMA_FILE}
   DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/schema)
+
+#============================================================================
+# Environment Hooks
+#============================================================================
+configure_file(hooks/resource_paths.dsv.in ${CMAKE_CURRENT_BINARY_DIR}/resource_paths.dsv @ONLY)
+
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/resource_paths.dsv
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/hook)
+
+install(FILES hooks/resource_paths.sh
+  DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/hook)
