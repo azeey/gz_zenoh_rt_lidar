@@ -8,9 +8,9 @@
 
 // Ensure the included flatbuffers.h is the same version as when this file was
 // generated, otherwise it may not be compatible.
-static_assert(FLATBUFFERS_VERSION_MAJOR == 2 &&
-              FLATBUFFERS_VERSION_MINOR == 0 &&
-              FLATBUFFERS_VERSION_REVISION == 8,
+static_assert(FLATBUFFERS_VERSION_MAJOR == 25 &&
+              FLATBUFFERS_VERSION_MINOR == 12 &&
+              FLATBUFFERS_VERSION_REVISION == 19,
              "Non-compatible flatbuffers version included");
 
 namespace scene {
@@ -86,7 +86,7 @@ inline const char * const *EnumNamesSensorType() {
 }
 
 inline const char *EnumNameSensorType(SensorType e) {
-  if (flatbuffers::IsOutRange(e, SensorType::DepthCamera, SensorType::Lidar)) return "";
+  if (::flatbuffers::IsOutRange(e, SensorType::DepthCamera, SensorType::Lidar)) return "";
   const size_t index = static_cast<size_t>(e);
   return EnumNamesSensorType()[index];
 }
@@ -131,7 +131,7 @@ inline const char * const *EnumNamesSceneCommandType() {
 }
 
 inline const char *EnumNameSceneCommandType(SceneCommandType e) {
-  if (flatbuffers::IsOutRange(e, SceneCommandType::AddMesh, SceneCommandType::RebuildScene)) return "";
+  if (::flatbuffers::IsOutRange(e, SceneCommandType::AddMesh, SceneCommandType::RebuildScene)) return "";
   const size_t index = static_cast<size_t>(e);
   return EnumNamesSceneCommandType()[index];
 }
@@ -150,18 +150,18 @@ FLATBUFFERS_MANUALLY_ALIGNED_STRUCT(4) Vec3 FLATBUFFERS_FINAL_CLASS {
         z_(0) {
   }
   Vec3(float _x, float _y, float _z)
-      : x_(flatbuffers::EndianScalar(_x)),
-        y_(flatbuffers::EndianScalar(_y)),
-        z_(flatbuffers::EndianScalar(_z)) {
+      : x_(::flatbuffers::EndianScalar(_x)),
+        y_(::flatbuffers::EndianScalar(_y)),
+        z_(::flatbuffers::EndianScalar(_z)) {
   }
   float x() const {
-    return flatbuffers::EndianScalar(x_);
+    return ::flatbuffers::EndianScalar(x_);
   }
   float y() const {
-    return flatbuffers::EndianScalar(y_);
+    return ::flatbuffers::EndianScalar(y_);
   }
   float z() const {
-    return flatbuffers::EndianScalar(z_);
+    return ::flatbuffers::EndianScalar(z_);
   }
 };
 FLATBUFFERS_STRUCT_END(Vec3, 12);
@@ -186,22 +186,22 @@ FLATBUFFERS_MANUALLY_ALIGNED_STRUCT(4) Quat FLATBUFFERS_FINAL_CLASS {
         w_(0) {
   }
   Quat(float _x, float _y, float _z, float _w)
-      : x_(flatbuffers::EndianScalar(_x)),
-        y_(flatbuffers::EndianScalar(_y)),
-        z_(flatbuffers::EndianScalar(_z)),
-        w_(flatbuffers::EndianScalar(_w)) {
+      : x_(::flatbuffers::EndianScalar(_x)),
+        y_(::flatbuffers::EndianScalar(_y)),
+        z_(::flatbuffers::EndianScalar(_z)),
+        w_(::flatbuffers::EndianScalar(_w)) {
   }
   float x() const {
-    return flatbuffers::EndianScalar(x_);
+    return ::flatbuffers::EndianScalar(x_);
   }
   float y() const {
-    return flatbuffers::EndianScalar(y_);
+    return ::flatbuffers::EndianScalar(y_);
   }
   float z() const {
-    return flatbuffers::EndianScalar(z_);
+    return ::flatbuffers::EndianScalar(z_);
   }
   float w() const {
-    return flatbuffers::EndianScalar(w_);
+    return ::flatbuffers::EndianScalar(w_);
   }
 };
 FLATBUFFERS_STRUCT_END(Quat, 16);
@@ -224,18 +224,18 @@ FLATBUFFERS_MANUALLY_ALIGNED_STRUCT(4) Vertex FLATBUFFERS_FINAL_CLASS {
         z_(0) {
   }
   Vertex(float _x, float _y, float _z)
-      : x_(flatbuffers::EndianScalar(_x)),
-        y_(flatbuffers::EndianScalar(_y)),
-        z_(flatbuffers::EndianScalar(_z)) {
+      : x_(::flatbuffers::EndianScalar(_x)),
+        y_(::flatbuffers::EndianScalar(_y)),
+        z_(::flatbuffers::EndianScalar(_z)) {
   }
   float x() const {
-    return flatbuffers::EndianScalar(x_);
+    return ::flatbuffers::EndianScalar(x_);
   }
   float y() const {
-    return flatbuffers::EndianScalar(y_);
+    return ::flatbuffers::EndianScalar(y_);
   }
   float z() const {
-    return flatbuffers::EndianScalar(z_);
+    return ::flatbuffers::EndianScalar(z_);
   }
 };
 FLATBUFFERS_STRUCT_END(Vertex, 12);
@@ -244,14 +244,14 @@ struct Vertex::Traits {
   using type = Vertex;
 };
 
-struct MeshAssetT : public flatbuffers::NativeTable {
+struct MeshAssetT : public ::flatbuffers::NativeTable {
   typedef MeshAsset TableType;
   uint32_t asset_id = 0;
   std::vector<scene::Vertex> vertices{};
   std::vector<uint16_t> indices{};
 };
 
-struct MeshAsset FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct MeshAsset FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef MeshAssetT NativeTableType;
   typedef MeshAssetBuilder Builder;
   struct Traits;
@@ -263,13 +263,14 @@ struct MeshAsset FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t asset_id() const {
     return GetField<uint32_t>(VT_ASSET_ID, 0);
   }
-  const flatbuffers::Vector<const scene::Vertex *> *vertices() const {
-    return GetPointer<const flatbuffers::Vector<const scene::Vertex *> *>(VT_VERTICES);
+  const ::flatbuffers::Vector<const scene::Vertex *> *vertices() const {
+    return GetPointer<const ::flatbuffers::Vector<const scene::Vertex *> *>(VT_VERTICES);
   }
-  const flatbuffers::Vector<uint16_t> *indices() const {
-    return GetPointer<const flatbuffers::Vector<uint16_t> *>(VT_INDICES);
+  const ::flatbuffers::Vector<uint16_t> *indices() const {
+    return GetPointer<const ::flatbuffers::Vector<uint16_t> *>(VT_INDICES);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint32_t>(verifier, VT_ASSET_ID, 4) &&
            VerifyOffset(verifier, VT_VERTICES) &&
@@ -278,40 +279,40 @@ struct MeshAsset FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            verifier.VerifyVector(indices()) &&
            verifier.EndTable();
   }
-  MeshAssetT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(MeshAssetT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<MeshAsset> Pack(flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  MeshAssetT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(MeshAssetT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<MeshAsset> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct MeshAssetBuilder {
   typedef MeshAsset Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_asset_id(uint32_t asset_id) {
     fbb_.AddElement<uint32_t>(MeshAsset::VT_ASSET_ID, asset_id, 0);
   }
-  void add_vertices(flatbuffers::Offset<flatbuffers::Vector<const scene::Vertex *>> vertices) {
+  void add_vertices(::flatbuffers::Offset<::flatbuffers::Vector<const scene::Vertex *>> vertices) {
     fbb_.AddOffset(MeshAsset::VT_VERTICES, vertices);
   }
-  void add_indices(flatbuffers::Offset<flatbuffers::Vector<uint16_t>> indices) {
+  void add_indices(::flatbuffers::Offset<::flatbuffers::Vector<uint16_t>> indices) {
     fbb_.AddOffset(MeshAsset::VT_INDICES, indices);
   }
-  explicit MeshAssetBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit MeshAssetBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<MeshAsset> Finish() {
+  ::flatbuffers::Offset<MeshAsset> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<MeshAsset>(end);
+    auto o = ::flatbuffers::Offset<MeshAsset>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<MeshAsset> CreateMeshAsset(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<MeshAsset> CreateMeshAsset(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint32_t asset_id = 0,
-    flatbuffers::Offset<flatbuffers::Vector<const scene::Vertex *>> vertices = 0,
-    flatbuffers::Offset<flatbuffers::Vector<uint16_t>> indices = 0) {
+    ::flatbuffers::Offset<::flatbuffers::Vector<const scene::Vertex *>> vertices = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<uint16_t>> indices = 0) {
   MeshAssetBuilder builder_(_fbb);
   builder_.add_indices(indices);
   builder_.add_vertices(vertices);
@@ -324,8 +325,8 @@ struct MeshAsset::Traits {
   static auto constexpr Create = CreateMeshAsset;
 };
 
-inline flatbuffers::Offset<MeshAsset> CreateMeshAssetDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<MeshAsset> CreateMeshAssetDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint32_t asset_id = 0,
     const std::vector<scene::Vertex> *vertices = nullptr,
     const std::vector<uint16_t> *indices = nullptr) {
@@ -338,9 +339,9 @@ inline flatbuffers::Offset<MeshAsset> CreateMeshAssetDirect(
       indices__);
 }
 
-flatbuffers::Offset<MeshAsset> CreateMeshAsset(flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<MeshAsset> CreateMeshAsset(::flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct EntityUpdateT : public flatbuffers::NativeTable {
+struct EntityUpdateT : public ::flatbuffers::NativeTable {
   typedef EntityUpdate TableType;
   uint64_t entity_id = 0;
   uint32_t instance_index = 0;
@@ -353,7 +354,7 @@ struct EntityUpdateT : public flatbuffers::NativeTable {
   EntityUpdateT &operator=(EntityUpdateT o) FLATBUFFERS_NOEXCEPT;
 };
 
-struct EntityUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct EntityUpdate FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef EntityUpdateT NativeTableType;
   typedef EntityUpdateBuilder Builder;
   struct Traits;
@@ -379,7 +380,8 @@ struct EntityUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const scene::Quat *rotation() const {
     return GetStruct<const scene::Quat *>(VT_ROTATION);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyField<uint32_t>(verifier, VT_INSTANCE_INDEX, 4) &&
@@ -388,15 +390,15 @@ struct EntityUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<scene::Quat>(verifier, VT_ROTATION, 4) &&
            verifier.EndTable();
   }
-  EntityUpdateT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(EntityUpdateT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<EntityUpdate> Pack(flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  EntityUpdateT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(EntityUpdateT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<EntityUpdate> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct EntityUpdateBuilder {
   typedef EntityUpdate Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(EntityUpdate::VT_ENTITY_ID, entity_id, 0);
   }
@@ -412,19 +414,19 @@ struct EntityUpdateBuilder {
   void add_rotation(const scene::Quat *rotation) {
     fbb_.AddStruct(EntityUpdate::VT_ROTATION, rotation);
   }
-  explicit EntityUpdateBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit EntityUpdateBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<EntityUpdate> Finish() {
+  ::flatbuffers::Offset<EntityUpdate> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<EntityUpdate>(end);
+    auto o = ::flatbuffers::Offset<EntityUpdate>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     uint32_t instance_index = 0,
     uint32_t asset_mesh_index = 0,
@@ -444,9 +446,9 @@ struct EntityUpdate::Traits {
   static auto constexpr Create = CreateEntityUpdate;
 };
 
-flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(::flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct DepthCameraConfigT : public flatbuffers::NativeTable {
+struct DepthCameraConfigT : public ::flatbuffers::NativeTable {
   typedef DepthCameraConfig TableType;
   uint64_t entity_id = 0;
   std::string topic_name{};
@@ -458,7 +460,7 @@ struct DepthCameraConfigT : public flatbuffers::NativeTable {
   float far_clip = 0.0f;
 };
 
-struct DepthCameraConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct DepthCameraConfig FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef DepthCameraConfigT NativeTableType;
   typedef DepthCameraConfigBuilder Builder;
   struct Traits;
@@ -475,11 +477,11 @@ struct DepthCameraConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint64_t entity_id() const {
     return GetField<uint64_t>(VT_ENTITY_ID, 0);
   }
-  const flatbuffers::String *topic_name() const {
-    return GetPointer<const flatbuffers::String *>(VT_TOPIC_NAME);
+  const ::flatbuffers::String *topic_name() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_TOPIC_NAME);
   }
-  const flatbuffers::String *parent_frame_id() const {
-    return GetPointer<const flatbuffers::String *>(VT_PARENT_FRAME_ID);
+  const ::flatbuffers::String *parent_frame_id() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_PARENT_FRAME_ID);
   }
   uint32_t width() const {
     return GetField<uint32_t>(VT_WIDTH, 0);
@@ -496,7 +498,8 @@ struct DepthCameraConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   float far_clip() const {
     return GetField<float>(VT_FAR_CLIP, 0.0f);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyOffset(verifier, VT_TOPIC_NAME) &&
@@ -510,22 +513,22 @@ struct DepthCameraConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<float>(verifier, VT_FAR_CLIP, 4) &&
            verifier.EndTable();
   }
-  DepthCameraConfigT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(DepthCameraConfigT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<DepthCameraConfig> Pack(flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  DepthCameraConfigT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(DepthCameraConfigT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<DepthCameraConfig> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct DepthCameraConfigBuilder {
   typedef DepthCameraConfig Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(DepthCameraConfig::VT_ENTITY_ID, entity_id, 0);
   }
-  void add_topic_name(flatbuffers::Offset<flatbuffers::String> topic_name) {
+  void add_topic_name(::flatbuffers::Offset<::flatbuffers::String> topic_name) {
     fbb_.AddOffset(DepthCameraConfig::VT_TOPIC_NAME, topic_name);
   }
-  void add_parent_frame_id(flatbuffers::Offset<flatbuffers::String> parent_frame_id) {
+  void add_parent_frame_id(::flatbuffers::Offset<::flatbuffers::String> parent_frame_id) {
     fbb_.AddOffset(DepthCameraConfig::VT_PARENT_FRAME_ID, parent_frame_id);
   }
   void add_width(uint32_t width) {
@@ -543,22 +546,22 @@ struct DepthCameraConfigBuilder {
   void add_far_clip(float far_clip) {
     fbb_.AddElement<float>(DepthCameraConfig::VT_FAR_CLIP, far_clip, 0.0f);
   }
-  explicit DepthCameraConfigBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit DepthCameraConfigBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<DepthCameraConfig> Finish() {
+  ::flatbuffers::Offset<DepthCameraConfig> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<DepthCameraConfig>(end);
+    auto o = ::flatbuffers::Offset<DepthCameraConfig>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
-    flatbuffers::Offset<flatbuffers::String> topic_name = 0,
-    flatbuffers::Offset<flatbuffers::String> parent_frame_id = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> topic_name = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> parent_frame_id = 0,
     uint32_t width = 0,
     uint32_t height = 0,
     float horizontal_fov = 0.0f,
@@ -581,8 +584,8 @@ struct DepthCameraConfig::Traits {
   static auto constexpr Create = CreateDepthCameraConfig;
 };
 
-inline flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfigDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfigDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     const char *topic_name = nullptr,
     const char *parent_frame_id = nullptr,
@@ -605,9 +608,9 @@ inline flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfigDirect(
       far_clip);
 }
 
-flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(::flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct LidarConfigT : public flatbuffers::NativeTable {
+struct LidarConfigT : public ::flatbuffers::NativeTable {
   typedef LidarConfig TableType;
   uint64_t entity_id = 0;
   std::string topic_name{};
@@ -624,7 +627,7 @@ struct LidarConfigT : public flatbuffers::NativeTable {
   float max_range = 0.0f;
 };
 
-struct LidarConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct LidarConfig FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef LidarConfigT NativeTableType;
   typedef LidarConfigBuilder Builder;
   struct Traits;
@@ -646,11 +649,11 @@ struct LidarConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint64_t entity_id() const {
     return GetField<uint64_t>(VT_ENTITY_ID, 0);
   }
-  const flatbuffers::String *topic_name() const {
-    return GetPointer<const flatbuffers::String *>(VT_TOPIC_NAME);
+  const ::flatbuffers::String *topic_name() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_TOPIC_NAME);
   }
-  const flatbuffers::String *parent_frame_id() const {
-    return GetPointer<const flatbuffers::String *>(VT_PARENT_FRAME_ID);
+  const ::flatbuffers::String *parent_frame_id() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_PARENT_FRAME_ID);
   }
   uint32_t num_lasers() const {
     return GetField<uint32_t>(VT_NUM_LASERS, 0);
@@ -682,7 +685,8 @@ struct LidarConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   float max_range() const {
     return GetField<float>(VT_MAX_RANGE, 0.0f);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyOffset(verifier, VT_TOPIC_NAME) &&
@@ -701,22 +705,22 @@ struct LidarConfig FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<float>(verifier, VT_MAX_RANGE, 4) &&
            verifier.EndTable();
   }
-  LidarConfigT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(LidarConfigT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<LidarConfig> Pack(flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  LidarConfigT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(LidarConfigT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<LidarConfig> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct LidarConfigBuilder {
   typedef LidarConfig Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(LidarConfig::VT_ENTITY_ID, entity_id, 0);
   }
-  void add_topic_name(flatbuffers::Offset<flatbuffers::String> topic_name) {
+  void add_topic_name(::flatbuffers::Offset<::flatbuffers::String> topic_name) {
     fbb_.AddOffset(LidarConfig::VT_TOPIC_NAME, topic_name);
   }
-  void add_parent_frame_id(flatbuffers::Offset<flatbuffers::String> parent_frame_id) {
+  void add_parent_frame_id(::flatbuffers::Offset<::flatbuffers::String> parent_frame_id) {
     fbb_.AddOffset(LidarConfig::VT_PARENT_FRAME_ID, parent_frame_id);
   }
   void add_num_lasers(uint32_t num_lasers) {
@@ -749,22 +753,22 @@ struct LidarConfigBuilder {
   void add_max_range(float max_range) {
     fbb_.AddElement<float>(LidarConfig::VT_MAX_RANGE, max_range, 0.0f);
   }
-  explicit LidarConfigBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit LidarConfigBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<LidarConfig> Finish() {
+  ::flatbuffers::Offset<LidarConfig> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<LidarConfig>(end);
+    auto o = ::flatbuffers::Offset<LidarConfig>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<LidarConfig> CreateLidarConfig(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<LidarConfig> CreateLidarConfig(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
-    flatbuffers::Offset<flatbuffers::String> topic_name = 0,
-    flatbuffers::Offset<flatbuffers::String> parent_frame_id = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> topic_name = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> parent_frame_id = 0,
     uint32_t num_lasers = 0,
     uint32_t num_steps = 0,
     float min_vertical_angle = 0.0f,
@@ -797,8 +801,8 @@ struct LidarConfig::Traits {
   static auto constexpr Create = CreateLidarConfig;
 };
 
-inline flatbuffers::Offset<LidarConfig> CreateLidarConfigDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<LidarConfig> CreateLidarConfigDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     const char *topic_name = nullptr,
     const char *parent_frame_id = nullptr,
@@ -831,9 +835,9 @@ inline flatbuffers::Offset<LidarConfig> CreateLidarConfigDirect(
       max_range);
 }
 
-flatbuffers::Offset<LidarConfig> CreateLidarConfig(flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<LidarConfig> CreateLidarConfig(::flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct RenderRequestT : public flatbuffers::NativeTable {
+struct RenderRequestT : public ::flatbuffers::NativeTable {
   typedef RenderRequest TableType;
   uint64_t entity_id = 0;
   scene::SensorType sensor_type = scene::SensorType::DepthCamera;
@@ -848,7 +852,7 @@ struct RenderRequestT : public flatbuffers::NativeTable {
   RenderRequestT &operator=(RenderRequestT o) FLATBUFFERS_NOEXCEPT;
 };
 
-struct RenderRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct RenderRequest FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef RenderRequestT NativeTableType;
   typedef RenderRequestBuilder Builder;
   struct Traits;
@@ -879,10 +883,11 @@ struct RenderRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t sim_time_nsec() const {
     return GetField<uint32_t>(VT_SIM_TIME_NSEC, 0);
   }
-  const flatbuffers::String *parent_frame_id() const {
-    return GetPointer<const flatbuffers::String *>(VT_PARENT_FRAME_ID);
+  const ::flatbuffers::String *parent_frame_id() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_PARENT_FRAME_ID);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyField<int8_t>(verifier, VT_SENSOR_TYPE, 1) &&
@@ -894,15 +899,15 @@ struct RenderRequest FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            verifier.VerifyString(parent_frame_id()) &&
            verifier.EndTable();
   }
-  RenderRequestT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(RenderRequestT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<RenderRequest> Pack(flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  RenderRequestT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(RenderRequestT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<RenderRequest> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct RenderRequestBuilder {
   typedef RenderRequest Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(RenderRequest::VT_ENTITY_ID, entity_id, 0);
   }
@@ -921,29 +926,29 @@ struct RenderRequestBuilder {
   void add_sim_time_nsec(uint32_t sim_time_nsec) {
     fbb_.AddElement<uint32_t>(RenderRequest::VT_SIM_TIME_NSEC, sim_time_nsec, 0);
   }
-  void add_parent_frame_id(flatbuffers::Offset<flatbuffers::String> parent_frame_id) {
+  void add_parent_frame_id(::flatbuffers::Offset<::flatbuffers::String> parent_frame_id) {
     fbb_.AddOffset(RenderRequest::VT_PARENT_FRAME_ID, parent_frame_id);
   }
-  explicit RenderRequestBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit RenderRequestBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<RenderRequest> Finish() {
+  ::flatbuffers::Offset<RenderRequest> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<RenderRequest>(end);
+    auto o = ::flatbuffers::Offset<RenderRequest>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<RenderRequest> CreateRenderRequest(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<RenderRequest> CreateRenderRequest(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     scene::SensorType sensor_type = scene::SensorType::DepthCamera,
     const scene::Vec3 *position = nullptr,
     const scene::Quat *rotation = nullptr,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
-    flatbuffers::Offset<flatbuffers::String> parent_frame_id = 0) {
+    ::flatbuffers::Offset<::flatbuffers::String> parent_frame_id = 0) {
   RenderRequestBuilder builder_(_fbb);
   builder_.add_sim_time_sec(sim_time_sec);
   builder_.add_entity_id(entity_id);
@@ -960,8 +965,8 @@ struct RenderRequest::Traits {
   static auto constexpr Create = CreateRenderRequest;
 };
 
-inline flatbuffers::Offset<RenderRequest> CreateRenderRequestDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<RenderRequest> CreateRenderRequestDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     scene::SensorType sensor_type = scene::SensorType::DepthCamera,
     const scene::Vec3 *position = nullptr,
@@ -981,9 +986,9 @@ inline flatbuffers::Offset<RenderRequest> CreateRenderRequestDirect(
       parent_frame_id__);
 }
 
-flatbuffers::Offset<RenderRequest> CreateRenderRequest(flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<RenderRequest> CreateRenderRequest(::flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct SceneInitT : public flatbuffers::NativeTable {
+struct SceneInitT : public ::flatbuffers::NativeTable {
   typedef SceneInit TableType;
   std::vector<std::unique_ptr<scene::MeshAssetT>> meshes{};
   std::vector<std::unique_ptr<scene::EntityUpdateT>> instances{};
@@ -995,7 +1000,7 @@ struct SceneInitT : public flatbuffers::NativeTable {
   SceneInitT &operator=(SceneInitT o) FLATBUFFERS_NOEXCEPT;
 };
 
-struct SceneInit FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct SceneInit FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef SceneInitT NativeTableType;
   typedef SceneInitBuilder Builder;
   struct Traits;
@@ -1005,19 +1010,20 @@ struct SceneInit FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
     VT_DEPTH_CAMERAS = 8,
     VT_LIDARS = 10
   };
-  const flatbuffers::Vector<flatbuffers::Offset<scene::MeshAsset>> *meshes() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::MeshAsset>> *>(VT_MESHES);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::MeshAsset>> *meshes() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::MeshAsset>> *>(VT_MESHES);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>> *instances() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>> *>(VT_INSTANCES);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>> *instances() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>> *>(VT_INSTANCES);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<scene::DepthCameraConfig>> *depth_cameras() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::DepthCameraConfig>> *>(VT_DEPTH_CAMERAS);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::DepthCameraConfig>> *depth_cameras() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::DepthCameraConfig>> *>(VT_DEPTH_CAMERAS);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<scene::LidarConfig>> *lidars() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::LidarConfig>> *>(VT_LIDARS);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::LidarConfig>> *lidars() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::LidarConfig>> *>(VT_LIDARS);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyOffset(verifier, VT_MESHES) &&
            verifier.VerifyVector(meshes()) &&
@@ -1033,44 +1039,44 @@ struct SceneInit FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            verifier.VerifyVectorOfTables(lidars()) &&
            verifier.EndTable();
   }
-  SceneInitT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(SceneInitT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<SceneInit> Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  SceneInitT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(SceneInitT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<SceneInit> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct SceneInitBuilder {
   typedef SceneInit Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
-  void add_meshes(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::MeshAsset>>> meshes) {
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
+  void add_meshes(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::MeshAsset>>> meshes) {
     fbb_.AddOffset(SceneInit::VT_MESHES, meshes);
   }
-  void add_instances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>>> instances) {
+  void add_instances(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>>> instances) {
     fbb_.AddOffset(SceneInit::VT_INSTANCES, instances);
   }
-  void add_depth_cameras(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::DepthCameraConfig>>> depth_cameras) {
+  void add_depth_cameras(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::DepthCameraConfig>>> depth_cameras) {
     fbb_.AddOffset(SceneInit::VT_DEPTH_CAMERAS, depth_cameras);
   }
-  void add_lidars(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::LidarConfig>>> lidars) {
+  void add_lidars(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::LidarConfig>>> lidars) {
     fbb_.AddOffset(SceneInit::VT_LIDARS, lidars);
   }
-  explicit SceneInitBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit SceneInitBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<SceneInit> Finish() {
+  ::flatbuffers::Offset<SceneInit> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<SceneInit>(end);
+    auto o = ::flatbuffers::Offset<SceneInit>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<SceneInit> CreateSceneInit(
-    flatbuffers::FlatBufferBuilder &_fbb,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::MeshAsset>>> meshes = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>>> instances = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::DepthCameraConfig>>> depth_cameras = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::LidarConfig>>> lidars = 0) {
+inline ::flatbuffers::Offset<SceneInit> CreateSceneInit(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::MeshAsset>>> meshes = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>>> instances = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::DepthCameraConfig>>> depth_cameras = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::LidarConfig>>> lidars = 0) {
   SceneInitBuilder builder_(_fbb);
   builder_.add_lidars(lidars);
   builder_.add_depth_cameras(depth_cameras);
@@ -1084,16 +1090,16 @@ struct SceneInit::Traits {
   static auto constexpr Create = CreateSceneInit;
 };
 
-inline flatbuffers::Offset<SceneInit> CreateSceneInitDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
-    const std::vector<flatbuffers::Offset<scene::MeshAsset>> *meshes = nullptr,
-    const std::vector<flatbuffers::Offset<scene::EntityUpdate>> *instances = nullptr,
-    const std::vector<flatbuffers::Offset<scene::DepthCameraConfig>> *depth_cameras = nullptr,
-    const std::vector<flatbuffers::Offset<scene::LidarConfig>> *lidars = nullptr) {
-  auto meshes__ = meshes ? _fbb.CreateVector<flatbuffers::Offset<scene::MeshAsset>>(*meshes) : 0;
-  auto instances__ = instances ? _fbb.CreateVector<flatbuffers::Offset<scene::EntityUpdate>>(*instances) : 0;
-  auto depth_cameras__ = depth_cameras ? _fbb.CreateVector<flatbuffers::Offset<scene::DepthCameraConfig>>(*depth_cameras) : 0;
-  auto lidars__ = lidars ? _fbb.CreateVector<flatbuffers::Offset<scene::LidarConfig>>(*lidars) : 0;
+inline ::flatbuffers::Offset<SceneInit> CreateSceneInitDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
+    const std::vector<::flatbuffers::Offset<scene::MeshAsset>> *meshes = nullptr,
+    const std::vector<::flatbuffers::Offset<scene::EntityUpdate>> *instances = nullptr,
+    const std::vector<::flatbuffers::Offset<scene::DepthCameraConfig>> *depth_cameras = nullptr,
+    const std::vector<::flatbuffers::Offset<scene::LidarConfig>> *lidars = nullptr) {
+  auto meshes__ = meshes ? _fbb.CreateVector<::flatbuffers::Offset<scene::MeshAsset>>(*meshes) : 0;
+  auto instances__ = instances ? _fbb.CreateVector<::flatbuffers::Offset<scene::EntityUpdate>>(*instances) : 0;
+  auto depth_cameras__ = depth_cameras ? _fbb.CreateVector<::flatbuffers::Offset<scene::DepthCameraConfig>>(*depth_cameras) : 0;
+  auto lidars__ = lidars ? _fbb.CreateVector<::flatbuffers::Offset<scene::LidarConfig>>(*lidars) : 0;
   return scene::CreateSceneInit(
       _fbb,
       meshes__,
@@ -1102,9 +1108,9 @@ inline flatbuffers::Offset<SceneInit> CreateSceneInitDirect(
       lidars__);
 }
 
-flatbuffers::Offset<SceneInit> CreateSceneInit(flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<SceneInit> CreateSceneInit(::flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct SceneUpdateT : public flatbuffers::NativeTable {
+struct SceneUpdateT : public ::flatbuffers::NativeTable {
   typedef SceneUpdate TableType;
   uint64_t frame_id = 0;
   int64_t sim_time_sec = 0;
@@ -1117,7 +1123,7 @@ struct SceneUpdateT : public flatbuffers::NativeTable {
   SceneUpdateT &operator=(SceneUpdateT o) FLATBUFFERS_NOEXCEPT;
 };
 
-struct SceneUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct SceneUpdate FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef SceneUpdateT NativeTableType;
   typedef SceneUpdateBuilder Builder;
   struct Traits;
@@ -1137,13 +1143,14 @@ struct SceneUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t sim_time_nsec() const {
     return GetField<uint32_t>(VT_SIM_TIME_NSEC, 0);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>> *entity_updates() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>> *>(VT_ENTITY_UPDATES);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>> *entity_updates() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>> *>(VT_ENTITY_UPDATES);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<scene::RenderRequest>> *render_requests() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<scene::RenderRequest>> *>(VT_RENDER_REQUESTS);
+  const ::flatbuffers::Vector<::flatbuffers::Offset<scene::RenderRequest>> *render_requests() const {
+    return GetPointer<const ::flatbuffers::Vector<::flatbuffers::Offset<scene::RenderRequest>> *>(VT_RENDER_REQUESTS);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_FRAME_ID, 8) &&
            VerifyField<int64_t>(verifier, VT_SIM_TIME_SEC, 8) &&
@@ -1156,15 +1163,15 @@ struct SceneUpdate FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            verifier.VerifyVectorOfTables(render_requests()) &&
            verifier.EndTable();
   }
-  SceneUpdateT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(SceneUpdateT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<SceneUpdate> Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  SceneUpdateT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(SceneUpdateT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<SceneUpdate> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct SceneUpdateBuilder {
   typedef SceneUpdate Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_frame_id(uint64_t frame_id) {
     fbb_.AddElement<uint64_t>(SceneUpdate::VT_FRAME_ID, frame_id, 0);
   }
@@ -1174,30 +1181,30 @@ struct SceneUpdateBuilder {
   void add_sim_time_nsec(uint32_t sim_time_nsec) {
     fbb_.AddElement<uint32_t>(SceneUpdate::VT_SIM_TIME_NSEC, sim_time_nsec, 0);
   }
-  void add_entity_updates(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>>> entity_updates) {
+  void add_entity_updates(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>>> entity_updates) {
     fbb_.AddOffset(SceneUpdate::VT_ENTITY_UPDATES, entity_updates);
   }
-  void add_render_requests(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::RenderRequest>>> render_requests) {
+  void add_render_requests(::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::RenderRequest>>> render_requests) {
     fbb_.AddOffset(SceneUpdate::VT_RENDER_REQUESTS, render_requests);
   }
-  explicit SceneUpdateBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit SceneUpdateBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<SceneUpdate> Finish() {
+  ::flatbuffers::Offset<SceneUpdate> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<SceneUpdate>(end);
+    auto o = ::flatbuffers::Offset<SceneUpdate>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t frame_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::EntityUpdate>>> entity_updates = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<scene::RenderRequest>>> render_requests = 0) {
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::EntityUpdate>>> entity_updates = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<::flatbuffers::Offset<scene::RenderRequest>>> render_requests = 0) {
   SceneUpdateBuilder builder_(_fbb);
   builder_.add_sim_time_sec(sim_time_sec);
   builder_.add_frame_id(frame_id);
@@ -1212,15 +1219,15 @@ struct SceneUpdate::Traits {
   static auto constexpr Create = CreateSceneUpdate;
 };
 
-inline flatbuffers::Offset<SceneUpdate> CreateSceneUpdateDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<SceneUpdate> CreateSceneUpdateDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t frame_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
-    const std::vector<flatbuffers::Offset<scene::EntityUpdate>> *entity_updates = nullptr,
-    const std::vector<flatbuffers::Offset<scene::RenderRequest>> *render_requests = nullptr) {
-  auto entity_updates__ = entity_updates ? _fbb.CreateVector<flatbuffers::Offset<scene::EntityUpdate>>(*entity_updates) : 0;
-  auto render_requests__ = render_requests ? _fbb.CreateVector<flatbuffers::Offset<scene::RenderRequest>>(*render_requests) : 0;
+    const std::vector<::flatbuffers::Offset<scene::EntityUpdate>> *entity_updates = nullptr,
+    const std::vector<::flatbuffers::Offset<scene::RenderRequest>> *render_requests = nullptr) {
+  auto entity_updates__ = entity_updates ? _fbb.CreateVector<::flatbuffers::Offset<scene::EntityUpdate>>(*entity_updates) : 0;
+  auto render_requests__ = render_requests ? _fbb.CreateVector<::flatbuffers::Offset<scene::RenderRequest>>(*render_requests) : 0;
   return scene::CreateSceneUpdate(
       _fbb,
       frame_id,
@@ -1230,9 +1237,9 @@ inline flatbuffers::Offset<SceneUpdate> CreateSceneUpdateDirect(
       render_requests__);
 }
 
-flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(::flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct SceneCommandT : public flatbuffers::NativeTable {
+struct SceneCommandT : public ::flatbuffers::NativeTable {
   typedef SceneCommand TableType;
   scene::SceneCommandType command_type = scene::SceneCommandType::AddMesh;
   std::unique_ptr<scene::MeshAssetT> mesh{};
@@ -1246,7 +1253,7 @@ struct SceneCommandT : public flatbuffers::NativeTable {
   SceneCommandT &operator=(SceneCommandT o) FLATBUFFERS_NOEXCEPT;
 };
 
-struct SceneCommand FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct SceneCommand FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef SceneCommandT NativeTableType;
   typedef SceneCommandBuilder Builder;
   struct Traits;
@@ -1276,7 +1283,8 @@ struct SceneCommand FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint64_t entity_id() const {
     return GetField<uint64_t>(VT_ENTITY_ID, 0);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<int8_t>(verifier, VT_COMMAND_TYPE, 1) &&
            VerifyOffset(verifier, VT_MESH) &&
@@ -1290,51 +1298,51 @@ struct SceneCommand FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            verifier.EndTable();
   }
-  SceneCommandT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(SceneCommandT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<SceneCommand> Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  SceneCommandT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(SceneCommandT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<SceneCommand> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct SceneCommandBuilder {
   typedef SceneCommand Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_command_type(scene::SceneCommandType command_type) {
     fbb_.AddElement<int8_t>(SceneCommand::VT_COMMAND_TYPE, static_cast<int8_t>(command_type), 0);
   }
-  void add_mesh(flatbuffers::Offset<scene::MeshAsset> mesh) {
+  void add_mesh(::flatbuffers::Offset<scene::MeshAsset> mesh) {
     fbb_.AddOffset(SceneCommand::VT_MESH, mesh);
   }
-  void add_instance(flatbuffers::Offset<scene::EntityUpdate> instance) {
+  void add_instance(::flatbuffers::Offset<scene::EntityUpdate> instance) {
     fbb_.AddOffset(SceneCommand::VT_INSTANCE, instance);
   }
-  void add_depth_camera(flatbuffers::Offset<scene::DepthCameraConfig> depth_camera) {
+  void add_depth_camera(::flatbuffers::Offset<scene::DepthCameraConfig> depth_camera) {
     fbb_.AddOffset(SceneCommand::VT_DEPTH_CAMERA, depth_camera);
   }
-  void add_lidar(flatbuffers::Offset<scene::LidarConfig> lidar) {
+  void add_lidar(::flatbuffers::Offset<scene::LidarConfig> lidar) {
     fbb_.AddOffset(SceneCommand::VT_LIDAR, lidar);
   }
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(SceneCommand::VT_ENTITY_ID, entity_id, 0);
   }
-  explicit SceneCommandBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit SceneCommandBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<SceneCommand> Finish() {
+  ::flatbuffers::Offset<SceneCommand> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<SceneCommand>(end);
+    auto o = ::flatbuffers::Offset<SceneCommand>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<SceneCommand> CreateSceneCommand(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<SceneCommand> CreateSceneCommand(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     scene::SceneCommandType command_type = scene::SceneCommandType::AddMesh,
-    flatbuffers::Offset<scene::MeshAsset> mesh = 0,
-    flatbuffers::Offset<scene::EntityUpdate> instance = 0,
-    flatbuffers::Offset<scene::DepthCameraConfig> depth_camera = 0,
-    flatbuffers::Offset<scene::LidarConfig> lidar = 0,
+    ::flatbuffers::Offset<scene::MeshAsset> mesh = 0,
+    ::flatbuffers::Offset<scene::EntityUpdate> instance = 0,
+    ::flatbuffers::Offset<scene::DepthCameraConfig> depth_camera = 0,
+    ::flatbuffers::Offset<scene::LidarConfig> lidar = 0,
     uint64_t entity_id = 0) {
   SceneCommandBuilder builder_(_fbb);
   builder_.add_entity_id(entity_id);
@@ -1351,9 +1359,9 @@ struct SceneCommand::Traits {
   static auto constexpr Create = CreateSceneCommand;
 };
 
-flatbuffers::Offset<SceneCommand> CreateSceneCommand(flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<SceneCommand> CreateSceneCommand(::flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct DepthFrameT : public flatbuffers::NativeTable {
+struct DepthFrameT : public ::flatbuffers::NativeTable {
   typedef DepthFrame TableType;
   uint64_t entity_id = 0;
   int64_t sim_time_sec = 0;
@@ -1366,7 +1374,7 @@ struct DepthFrameT : public flatbuffers::NativeTable {
   uint64_t frame_id = 0;
 };
 
-struct DepthFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct DepthFrame FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef DepthFrameT NativeTableType;
   typedef DepthFrameBuilder Builder;
   struct Traits;
@@ -1390,11 +1398,11 @@ struct DepthFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t sim_time_nsec() const {
     return GetField<uint32_t>(VT_SIM_TIME_NSEC, 0);
   }
-  const flatbuffers::String *topic_name() const {
-    return GetPointer<const flatbuffers::String *>(VT_TOPIC_NAME);
+  const ::flatbuffers::String *topic_name() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_TOPIC_NAME);
   }
-  const flatbuffers::String *parent_frame_id() const {
-    return GetPointer<const flatbuffers::String *>(VT_PARENT_FRAME_ID);
+  const ::flatbuffers::String *parent_frame_id() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_PARENT_FRAME_ID);
   }
   uint32_t width() const {
     return GetField<uint32_t>(VT_WIDTH, 0);
@@ -1402,13 +1410,14 @@ struct DepthFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t height() const {
     return GetField<uint32_t>(VT_HEIGHT, 0);
   }
-  const flatbuffers::Vector<uint16_t> *data_mm() const {
-    return GetPointer<const flatbuffers::Vector<uint16_t> *>(VT_DATA_MM);
+  const ::flatbuffers::Vector<uint16_t> *data_mm() const {
+    return GetPointer<const ::flatbuffers::Vector<uint16_t> *>(VT_DATA_MM);
   }
   uint64_t frame_id() const {
     return GetField<uint64_t>(VT_FRAME_ID, 0);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyField<int64_t>(verifier, VT_SIM_TIME_SEC, 8) &&
@@ -1424,15 +1433,15 @@ struct DepthFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<uint64_t>(verifier, VT_FRAME_ID, 8) &&
            verifier.EndTable();
   }
-  DepthFrameT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(DepthFrameT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<DepthFrame> Pack(flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  DepthFrameT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(DepthFrameT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<DepthFrame> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct DepthFrameBuilder {
   typedef DepthFrame Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(DepthFrame::VT_ENTITY_ID, entity_id, 0);
   }
@@ -1442,10 +1451,10 @@ struct DepthFrameBuilder {
   void add_sim_time_nsec(uint32_t sim_time_nsec) {
     fbb_.AddElement<uint32_t>(DepthFrame::VT_SIM_TIME_NSEC, sim_time_nsec, 0);
   }
-  void add_topic_name(flatbuffers::Offset<flatbuffers::String> topic_name) {
+  void add_topic_name(::flatbuffers::Offset<::flatbuffers::String> topic_name) {
     fbb_.AddOffset(DepthFrame::VT_TOPIC_NAME, topic_name);
   }
-  void add_parent_frame_id(flatbuffers::Offset<flatbuffers::String> parent_frame_id) {
+  void add_parent_frame_id(::flatbuffers::Offset<::flatbuffers::String> parent_frame_id) {
     fbb_.AddOffset(DepthFrame::VT_PARENT_FRAME_ID, parent_frame_id);
   }
   void add_width(uint32_t width) {
@@ -1454,33 +1463,33 @@ struct DepthFrameBuilder {
   void add_height(uint32_t height) {
     fbb_.AddElement<uint32_t>(DepthFrame::VT_HEIGHT, height, 0);
   }
-  void add_data_mm(flatbuffers::Offset<flatbuffers::Vector<uint16_t>> data_mm) {
+  void add_data_mm(::flatbuffers::Offset<::flatbuffers::Vector<uint16_t>> data_mm) {
     fbb_.AddOffset(DepthFrame::VT_DATA_MM, data_mm);
   }
   void add_frame_id(uint64_t frame_id) {
     fbb_.AddElement<uint64_t>(DepthFrame::VT_FRAME_ID, frame_id, 0);
   }
-  explicit DepthFrameBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit DepthFrameBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<DepthFrame> Finish() {
+  ::flatbuffers::Offset<DepthFrame> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<DepthFrame>(end);
+    auto o = ::flatbuffers::Offset<DepthFrame>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<DepthFrame> CreateDepthFrame(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<DepthFrame> CreateDepthFrame(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
-    flatbuffers::Offset<flatbuffers::String> topic_name = 0,
-    flatbuffers::Offset<flatbuffers::String> parent_frame_id = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> topic_name = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> parent_frame_id = 0,
     uint32_t width = 0,
     uint32_t height = 0,
-    flatbuffers::Offset<flatbuffers::Vector<uint16_t>> data_mm = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<uint16_t>> data_mm = 0,
     uint64_t frame_id = 0) {
   DepthFrameBuilder builder_(_fbb);
   builder_.add_frame_id(frame_id);
@@ -1500,8 +1509,8 @@ struct DepthFrame::Traits {
   static auto constexpr Create = CreateDepthFrame;
 };
 
-inline flatbuffers::Offset<DepthFrame> CreateDepthFrameDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<DepthFrame> CreateDepthFrameDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
@@ -1527,9 +1536,9 @@ inline flatbuffers::Offset<DepthFrame> CreateDepthFrameDirect(
       frame_id);
 }
 
-flatbuffers::Offset<DepthFrame> CreateDepthFrame(flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<DepthFrame> CreateDepthFrame(::flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-struct LidarFrameT : public flatbuffers::NativeTable {
+struct LidarFrameT : public ::flatbuffers::NativeTable {
   typedef LidarFrame TableType;
   uint64_t entity_id = 0;
   int64_t sim_time_sec = 0;
@@ -1540,7 +1549,7 @@ struct LidarFrameT : public flatbuffers::NativeTable {
   uint64_t frame_id = 0;
 };
 
-struct LidarFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+struct LidarFrame FLATBUFFERS_FINAL_CLASS : private ::flatbuffers::Table {
   typedef LidarFrameT NativeTableType;
   typedef LidarFrameBuilder Builder;
   struct Traits;
@@ -1562,19 +1571,20 @@ struct LidarFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   uint32_t sim_time_nsec() const {
     return GetField<uint32_t>(VT_SIM_TIME_NSEC, 0);
   }
-  const flatbuffers::String *topic_name() const {
-    return GetPointer<const flatbuffers::String *>(VT_TOPIC_NAME);
+  const ::flatbuffers::String *topic_name() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_TOPIC_NAME);
   }
-  const flatbuffers::String *parent_frame_id() const {
-    return GetPointer<const flatbuffers::String *>(VT_PARENT_FRAME_ID);
+  const ::flatbuffers::String *parent_frame_id() const {
+    return GetPointer<const ::flatbuffers::String *>(VT_PARENT_FRAME_ID);
   }
-  const flatbuffers::Vector<float> *points_xyzi() const {
-    return GetPointer<const flatbuffers::Vector<float> *>(VT_POINTS_XYZI);
+  const ::flatbuffers::Vector<float> *points_xyzi() const {
+    return GetPointer<const ::flatbuffers::Vector<float> *>(VT_POINTS_XYZI);
   }
   uint64_t frame_id() const {
     return GetField<uint64_t>(VT_FRAME_ID, 0);
   }
-  bool Verify(flatbuffers::Verifier &verifier) const {
+  template <bool B = false>
+  bool Verify(::flatbuffers::VerifierTemplate<B> &verifier) const {
     return VerifyTableStart(verifier) &&
            VerifyField<uint64_t>(verifier, VT_ENTITY_ID, 8) &&
            VerifyField<int64_t>(verifier, VT_SIM_TIME_SEC, 8) &&
@@ -1588,15 +1598,15 @@ struct LidarFrame FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<uint64_t>(verifier, VT_FRAME_ID, 8) &&
            verifier.EndTable();
   }
-  LidarFrameT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  void UnPackTo(LidarFrameT *_o, const flatbuffers::resolver_function_t *_resolver = nullptr) const;
-  static flatbuffers::Offset<LidarFrame> Pack(flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT* _o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+  LidarFrameT *UnPack(const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  void UnPackTo(LidarFrameT *_o, const ::flatbuffers::resolver_function_t *_resolver = nullptr) const;
+  static ::flatbuffers::Offset<LidarFrame> Pack(::flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT* _o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 };
 
 struct LidarFrameBuilder {
   typedef LidarFrame Table;
-  flatbuffers::FlatBufferBuilder &fbb_;
-  flatbuffers::uoffset_t start_;
+  ::flatbuffers::FlatBufferBuilder &fbb_;
+  ::flatbuffers::uoffset_t start_;
   void add_entity_id(uint64_t entity_id) {
     fbb_.AddElement<uint64_t>(LidarFrame::VT_ENTITY_ID, entity_id, 0);
   }
@@ -1606,37 +1616,37 @@ struct LidarFrameBuilder {
   void add_sim_time_nsec(uint32_t sim_time_nsec) {
     fbb_.AddElement<uint32_t>(LidarFrame::VT_SIM_TIME_NSEC, sim_time_nsec, 0);
   }
-  void add_topic_name(flatbuffers::Offset<flatbuffers::String> topic_name) {
+  void add_topic_name(::flatbuffers::Offset<::flatbuffers::String> topic_name) {
     fbb_.AddOffset(LidarFrame::VT_TOPIC_NAME, topic_name);
   }
-  void add_parent_frame_id(flatbuffers::Offset<flatbuffers::String> parent_frame_id) {
+  void add_parent_frame_id(::flatbuffers::Offset<::flatbuffers::String> parent_frame_id) {
     fbb_.AddOffset(LidarFrame::VT_PARENT_FRAME_ID, parent_frame_id);
   }
-  void add_points_xyzi(flatbuffers::Offset<flatbuffers::Vector<float>> points_xyzi) {
+  void add_points_xyzi(::flatbuffers::Offset<::flatbuffers::Vector<float>> points_xyzi) {
     fbb_.AddOffset(LidarFrame::VT_POINTS_XYZI, points_xyzi);
   }
   void add_frame_id(uint64_t frame_id) {
     fbb_.AddElement<uint64_t>(LidarFrame::VT_FRAME_ID, frame_id, 0);
   }
-  explicit LidarFrameBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+  explicit LidarFrameBuilder(::flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb) {
     start_ = fbb_.StartTable();
   }
-  flatbuffers::Offset<LidarFrame> Finish() {
+  ::flatbuffers::Offset<LidarFrame> Finish() {
     const auto end = fbb_.EndTable(start_);
-    auto o = flatbuffers::Offset<LidarFrame>(end);
+    auto o = ::flatbuffers::Offset<LidarFrame>(end);
     return o;
   }
 };
 
-inline flatbuffers::Offset<LidarFrame> CreateLidarFrame(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<LidarFrame> CreateLidarFrame(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
-    flatbuffers::Offset<flatbuffers::String> topic_name = 0,
-    flatbuffers::Offset<flatbuffers::String> parent_frame_id = 0,
-    flatbuffers::Offset<flatbuffers::Vector<float>> points_xyzi = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> topic_name = 0,
+    ::flatbuffers::Offset<::flatbuffers::String> parent_frame_id = 0,
+    ::flatbuffers::Offset<::flatbuffers::Vector<float>> points_xyzi = 0,
     uint64_t frame_id = 0) {
   LidarFrameBuilder builder_(_fbb);
   builder_.add_frame_id(frame_id);
@@ -1654,8 +1664,8 @@ struct LidarFrame::Traits {
   static auto constexpr Create = CreateLidarFrame;
 };
 
-inline flatbuffers::Offset<LidarFrame> CreateLidarFrameDirect(
-    flatbuffers::FlatBufferBuilder &_fbb,
+inline ::flatbuffers::Offset<LidarFrame> CreateLidarFrameDirect(
+    ::flatbuffers::FlatBufferBuilder &_fbb,
     uint64_t entity_id = 0,
     int64_t sim_time_sec = 0,
     uint32_t sim_time_nsec = 0,
@@ -1677,30 +1687,30 @@ inline flatbuffers::Offset<LidarFrame> CreateLidarFrameDirect(
       frame_id);
 }
 
-flatbuffers::Offset<LidarFrame> CreateLidarFrame(flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT *_o, const flatbuffers::rehasher_function_t *_rehasher = nullptr);
+::flatbuffers::Offset<LidarFrame> CreateLidarFrame(::flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT *_o, const ::flatbuffers::rehasher_function_t *_rehasher = nullptr);
 
-inline MeshAssetT *MeshAsset::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline MeshAssetT *MeshAsset::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<MeshAssetT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void MeshAsset::UnPackTo(MeshAssetT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void MeshAsset::UnPackTo(MeshAssetT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = asset_id(); _o->asset_id = _e; }
-  { auto _e = vertices(); if (_e) { _o->vertices.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->vertices[_i] = *_e->Get(_i); } } }
-  { auto _e = indices(); if (_e) { _o->indices.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->indices[_i] = _e->Get(_i); } } }
+  { auto _e = vertices(); if (_e) { _o->vertices.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->vertices[_i] = *_e->Get(_i); } } else { _o->vertices.resize(0); } }
+  { auto _e = indices(); if (_e) { _o->indices.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->indices[_i] = _e->Get(_i); } } else { _o->indices.resize(0); } }
 }
 
-inline flatbuffers::Offset<MeshAsset> MeshAsset::Pack(flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateMeshAsset(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<MeshAsset> CreateMeshAsset(::flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return MeshAsset::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<MeshAsset> CreateMeshAsset(flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<MeshAsset> MeshAsset::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const MeshAssetT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const MeshAssetT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const MeshAssetT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _asset_id = _o->asset_id;
   auto _vertices = _o->vertices.size() ? _fbb.CreateVectorOfStructs(_o->vertices) : 0;
   auto _indices = _o->indices.size() ? _fbb.CreateVector(_o->indices) : 0;
@@ -1728,13 +1738,13 @@ inline EntityUpdateT &EntityUpdateT::operator=(EntityUpdateT o) FLATBUFFERS_NOEX
   return *this;
 }
 
-inline EntityUpdateT *EntityUpdate::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline EntityUpdateT *EntityUpdate::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<EntityUpdateT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void EntityUpdate::UnPackTo(EntityUpdateT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void EntityUpdate::UnPackTo(EntityUpdateT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -1744,14 +1754,14 @@ inline void EntityUpdate::UnPackTo(EntityUpdateT *_o, const flatbuffers::resolve
   { auto _e = rotation(); if (_e) _o->rotation = std::unique_ptr<scene::Quat>(new scene::Quat(*_e)); }
 }
 
-inline flatbuffers::Offset<EntityUpdate> EntityUpdate::Pack(flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateEntityUpdate(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(::flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return EntityUpdate::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<EntityUpdate> EntityUpdate::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const EntityUpdateT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const EntityUpdateT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const EntityUpdateT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _instance_index = _o->instance_index;
   auto _asset_mesh_index = _o->asset_mesh_index;
@@ -1766,13 +1776,13 @@ inline flatbuffers::Offset<EntityUpdate> CreateEntityUpdate(flatbuffers::FlatBuf
       _rotation);
 }
 
-inline DepthCameraConfigT *DepthCameraConfig::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline DepthCameraConfigT *DepthCameraConfig::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<DepthCameraConfigT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void DepthCameraConfig::UnPackTo(DepthCameraConfigT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void DepthCameraConfig::UnPackTo(DepthCameraConfigT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -1785,14 +1795,14 @@ inline void DepthCameraConfig::UnPackTo(DepthCameraConfigT *_o, const flatbuffer
   { auto _e = far_clip(); _o->far_clip = _e; }
 }
 
-inline flatbuffers::Offset<DepthCameraConfig> DepthCameraConfig::Pack(flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateDepthCameraConfig(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(::flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return DepthCameraConfig::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<DepthCameraConfig> DepthCameraConfig::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const DepthCameraConfigT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const DepthCameraConfigT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const DepthCameraConfigT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _topic_name = _o->topic_name.empty() ? 0 : _fbb.CreateString(_o->topic_name);
   auto _parent_frame_id = _o->parent_frame_id.empty() ? 0 : _fbb.CreateString(_o->parent_frame_id);
@@ -1813,13 +1823,13 @@ inline flatbuffers::Offset<DepthCameraConfig> CreateDepthCameraConfig(flatbuffer
       _far_clip);
 }
 
-inline LidarConfigT *LidarConfig::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline LidarConfigT *LidarConfig::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<LidarConfigT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void LidarConfig::UnPackTo(LidarConfigT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void LidarConfig::UnPackTo(LidarConfigT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -1837,14 +1847,14 @@ inline void LidarConfig::UnPackTo(LidarConfigT *_o, const flatbuffers::resolver_
   { auto _e = max_range(); _o->max_range = _e; }
 }
 
-inline flatbuffers::Offset<LidarConfig> LidarConfig::Pack(flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateLidarConfig(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<LidarConfig> CreateLidarConfig(::flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return LidarConfig::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<LidarConfig> CreateLidarConfig(flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<LidarConfig> LidarConfig::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const LidarConfigT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const LidarConfigT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const LidarConfigT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _topic_name = _o->topic_name.empty() ? 0 : _fbb.CreateString(_o->topic_name);
   auto _parent_frame_id = _o->parent_frame_id.empty() ? 0 : _fbb.CreateString(_o->parent_frame_id);
@@ -1896,13 +1906,13 @@ inline RenderRequestT &RenderRequestT::operator=(RenderRequestT o) FLATBUFFERS_N
   return *this;
 }
 
-inline RenderRequestT *RenderRequest::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline RenderRequestT *RenderRequest::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<RenderRequestT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void RenderRequest::UnPackTo(RenderRequestT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void RenderRequest::UnPackTo(RenderRequestT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -1914,14 +1924,14 @@ inline void RenderRequest::UnPackTo(RenderRequestT *_o, const flatbuffers::resol
   { auto _e = parent_frame_id(); if (_e) _o->parent_frame_id = _e->str(); }
 }
 
-inline flatbuffers::Offset<RenderRequest> RenderRequest::Pack(flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateRenderRequest(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<RenderRequest> CreateRenderRequest(::flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return RenderRequest::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<RenderRequest> CreateRenderRequest(flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<RenderRequest> RenderRequest::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const RenderRequestT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const RenderRequestT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const RenderRequestT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _sensor_type = _o->sensor_type;
   auto _position = _o->position ? _o->position.get() : nullptr;
@@ -1959,33 +1969,33 @@ inline SceneInitT &SceneInitT::operator=(SceneInitT o) FLATBUFFERS_NOEXCEPT {
   return *this;
 }
 
-inline SceneInitT *SceneInit::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline SceneInitT *SceneInit::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<SceneInitT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void SceneInit::UnPackTo(SceneInitT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void SceneInit::UnPackTo(SceneInitT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
-  { auto _e = meshes(); if (_e) { _o->meshes.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->meshes[_i] = std::unique_ptr<scene::MeshAssetT>(_e->Get(_i)->UnPack(_resolver)); } } }
-  { auto _e = instances(); if (_e) { _o->instances.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->instances[_i] = std::unique_ptr<scene::EntityUpdateT>(_e->Get(_i)->UnPack(_resolver)); } } }
-  { auto _e = depth_cameras(); if (_e) { _o->depth_cameras.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->depth_cameras[_i] = std::unique_ptr<scene::DepthCameraConfigT>(_e->Get(_i)->UnPack(_resolver)); } } }
-  { auto _e = lidars(); if (_e) { _o->lidars.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->lidars[_i] = std::unique_ptr<scene::LidarConfigT>(_e->Get(_i)->UnPack(_resolver)); } } }
+  { auto _e = meshes(); if (_e) { _o->meshes.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->meshes[_i]) { _e->Get(_i)->UnPackTo(_o->meshes[_i].get(), _resolver); } else { _o->meshes[_i] = std::unique_ptr<scene::MeshAssetT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->meshes.resize(0); } }
+  { auto _e = instances(); if (_e) { _o->instances.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->instances[_i]) { _e->Get(_i)->UnPackTo(_o->instances[_i].get(), _resolver); } else { _o->instances[_i] = std::unique_ptr<scene::EntityUpdateT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->instances.resize(0); } }
+  { auto _e = depth_cameras(); if (_e) { _o->depth_cameras.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->depth_cameras[_i]) { _e->Get(_i)->UnPackTo(_o->depth_cameras[_i].get(), _resolver); } else { _o->depth_cameras[_i] = std::unique_ptr<scene::DepthCameraConfigT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->depth_cameras.resize(0); } }
+  { auto _e = lidars(); if (_e) { _o->lidars.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->lidars[_i]) { _e->Get(_i)->UnPackTo(_o->lidars[_i].get(), _resolver); } else { _o->lidars[_i] = std::unique_ptr<scene::LidarConfigT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->lidars.resize(0); } }
 }
 
-inline flatbuffers::Offset<SceneInit> SceneInit::Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateSceneInit(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<SceneInit> CreateSceneInit(::flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return SceneInit::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<SceneInit> CreateSceneInit(flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<SceneInit> SceneInit::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneInitT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const SceneInitT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
-  auto _meshes = _o->meshes.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::MeshAsset>> (_o->meshes.size(), [](size_t i, _VectorArgs *__va) { return CreateMeshAsset(*__va->__fbb, __va->__o->meshes[i].get(), __va->__rehasher); }, &_va ) : 0;
-  auto _instances = _o->instances.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::EntityUpdate>> (_o->instances.size(), [](size_t i, _VectorArgs *__va) { return CreateEntityUpdate(*__va->__fbb, __va->__o->instances[i].get(), __va->__rehasher); }, &_va ) : 0;
-  auto _depth_cameras = _o->depth_cameras.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::DepthCameraConfig>> (_o->depth_cameras.size(), [](size_t i, _VectorArgs *__va) { return CreateDepthCameraConfig(*__va->__fbb, __va->__o->depth_cameras[i].get(), __va->__rehasher); }, &_va ) : 0;
-  auto _lidars = _o->lidars.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::LidarConfig>> (_o->lidars.size(), [](size_t i, _VectorArgs *__va) { return CreateLidarConfig(*__va->__fbb, __va->__o->lidars[i].get(), __va->__rehasher); }, &_va ) : 0;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const SceneInitT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  auto _meshes = _o->meshes.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::MeshAsset>> (_o->meshes.size(), [](size_t i, _VectorArgs *__va) { return CreateMeshAsset(*__va->__fbb, __va->__o->meshes[i].get(), __va->__rehasher); }, &_va ) : 0;
+  auto _instances = _o->instances.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::EntityUpdate>> (_o->instances.size(), [](size_t i, _VectorArgs *__va) { return CreateEntityUpdate(*__va->__fbb, __va->__o->instances[i].get(), __va->__rehasher); }, &_va ) : 0;
+  auto _depth_cameras = _o->depth_cameras.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::DepthCameraConfig>> (_o->depth_cameras.size(), [](size_t i, _VectorArgs *__va) { return CreateDepthCameraConfig(*__va->__fbb, __va->__o->depth_cameras[i].get(), __va->__rehasher); }, &_va ) : 0;
+  auto _lidars = _o->lidars.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::LidarConfig>> (_o->lidars.size(), [](size_t i, _VectorArgs *__va) { return CreateLidarConfig(*__va->__fbb, __va->__o->lidars[i].get(), __va->__rehasher); }, &_va ) : 0;
   return scene::CreateSceneInit(
       _fbb,
       _meshes,
@@ -2013,35 +2023,35 @@ inline SceneUpdateT &SceneUpdateT::operator=(SceneUpdateT o) FLATBUFFERS_NOEXCEP
   return *this;
 }
 
-inline SceneUpdateT *SceneUpdate::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline SceneUpdateT *SceneUpdate::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<SceneUpdateT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void SceneUpdate::UnPackTo(SceneUpdateT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void SceneUpdate::UnPackTo(SceneUpdateT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = frame_id(); _o->frame_id = _e; }
   { auto _e = sim_time_sec(); _o->sim_time_sec = _e; }
   { auto _e = sim_time_nsec(); _o->sim_time_nsec = _e; }
-  { auto _e = entity_updates(); if (_e) { _o->entity_updates.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->entity_updates[_i] = std::unique_ptr<scene::EntityUpdateT>(_e->Get(_i)->UnPack(_resolver)); } } }
-  { auto _e = render_requests(); if (_e) { _o->render_requests.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->render_requests[_i] = std::unique_ptr<scene::RenderRequestT>(_e->Get(_i)->UnPack(_resolver)); } } }
+  { auto _e = entity_updates(); if (_e) { _o->entity_updates.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->entity_updates[_i]) { _e->Get(_i)->UnPackTo(_o->entity_updates[_i].get(), _resolver); } else { _o->entity_updates[_i] = std::unique_ptr<scene::EntityUpdateT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->entity_updates.resize(0); } }
+  { auto _e = render_requests(); if (_e) { _o->render_requests.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { if(_o->render_requests[_i]) { _e->Get(_i)->UnPackTo(_o->render_requests[_i].get(), _resolver); } else { _o->render_requests[_i] = std::unique_ptr<scene::RenderRequestT>(_e->Get(_i)->UnPack(_resolver)); } } } else { _o->render_requests.resize(0); } }
 }
 
-inline flatbuffers::Offset<SceneUpdate> SceneUpdate::Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateSceneUpdate(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(::flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return SceneUpdate::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<SceneUpdate> CreateSceneUpdate(flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<SceneUpdate> SceneUpdate::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneUpdateT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const SceneUpdateT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const SceneUpdateT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _frame_id = _o->frame_id;
   auto _sim_time_sec = _o->sim_time_sec;
   auto _sim_time_nsec = _o->sim_time_nsec;
-  auto _entity_updates = _o->entity_updates.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::EntityUpdate>> (_o->entity_updates.size(), [](size_t i, _VectorArgs *__va) { return CreateEntityUpdate(*__va->__fbb, __va->__o->entity_updates[i].get(), __va->__rehasher); }, &_va ) : 0;
-  auto _render_requests = _o->render_requests.size() ? _fbb.CreateVector<flatbuffers::Offset<scene::RenderRequest>> (_o->render_requests.size(), [](size_t i, _VectorArgs *__va) { return CreateRenderRequest(*__va->__fbb, __va->__o->render_requests[i].get(), __va->__rehasher); }, &_va ) : 0;
+  auto _entity_updates = _o->entity_updates.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::EntityUpdate>> (_o->entity_updates.size(), [](size_t i, _VectorArgs *__va) { return CreateEntityUpdate(*__va->__fbb, __va->__o->entity_updates[i].get(), __va->__rehasher); }, &_va ) : 0;
+  auto _render_requests = _o->render_requests.size() ? _fbb.CreateVector<::flatbuffers::Offset<scene::RenderRequest>> (_o->render_requests.size(), [](size_t i, _VectorArgs *__va) { return CreateRenderRequest(*__va->__fbb, __va->__o->render_requests[i].get(), __va->__rehasher); }, &_va ) : 0;
   return scene::CreateSceneUpdate(
       _fbb,
       _frame_id,
@@ -2070,31 +2080,31 @@ inline SceneCommandT &SceneCommandT::operator=(SceneCommandT o) FLATBUFFERS_NOEX
   return *this;
 }
 
-inline SceneCommandT *SceneCommand::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline SceneCommandT *SceneCommand::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<SceneCommandT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void SceneCommand::UnPackTo(SceneCommandT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void SceneCommand::UnPackTo(SceneCommandT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = command_type(); _o->command_type = _e; }
-  { auto _e = mesh(); if (_e) _o->mesh = std::unique_ptr<scene::MeshAssetT>(_e->UnPack(_resolver)); }
-  { auto _e = instance(); if (_e) _o->instance = std::unique_ptr<scene::EntityUpdateT>(_e->UnPack(_resolver)); }
-  { auto _e = depth_camera(); if (_e) _o->depth_camera = std::unique_ptr<scene::DepthCameraConfigT>(_e->UnPack(_resolver)); }
-  { auto _e = lidar(); if (_e) _o->lidar = std::unique_ptr<scene::LidarConfigT>(_e->UnPack(_resolver)); }
+  { auto _e = mesh(); if (_e) { if(_o->mesh) { _e->UnPackTo(_o->mesh.get(), _resolver); } else { _o->mesh = std::unique_ptr<scene::MeshAssetT>(_e->UnPack(_resolver)); } } else if (_o->mesh) { _o->mesh.reset(); } }
+  { auto _e = instance(); if (_e) { if(_o->instance) { _e->UnPackTo(_o->instance.get(), _resolver); } else { _o->instance = std::unique_ptr<scene::EntityUpdateT>(_e->UnPack(_resolver)); } } else if (_o->instance) { _o->instance.reset(); } }
+  { auto _e = depth_camera(); if (_e) { if(_o->depth_camera) { _e->UnPackTo(_o->depth_camera.get(), _resolver); } else { _o->depth_camera = std::unique_ptr<scene::DepthCameraConfigT>(_e->UnPack(_resolver)); } } else if (_o->depth_camera) { _o->depth_camera.reset(); } }
+  { auto _e = lidar(); if (_e) { if(_o->lidar) { _e->UnPackTo(_o->lidar.get(), _resolver); } else { _o->lidar = std::unique_ptr<scene::LidarConfigT>(_e->UnPack(_resolver)); } } else if (_o->lidar) { _o->lidar.reset(); } }
   { auto _e = entity_id(); _o->entity_id = _e; }
 }
 
-inline flatbuffers::Offset<SceneCommand> SceneCommand::Pack(flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateSceneCommand(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<SceneCommand> CreateSceneCommand(::flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return SceneCommand::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<SceneCommand> CreateSceneCommand(flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<SceneCommand> SceneCommand::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const SceneCommandT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const SceneCommandT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const SceneCommandT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _command_type = _o->command_type;
   auto _mesh = _o->mesh ? CreateMeshAsset(_fbb, _o->mesh.get(), _rehasher) : 0;
   auto _instance = _o->instance ? CreateEntityUpdate(_fbb, _o->instance.get(), _rehasher) : 0;
@@ -2111,13 +2121,13 @@ inline flatbuffers::Offset<SceneCommand> CreateSceneCommand(flatbuffers::FlatBuf
       _entity_id);
 }
 
-inline DepthFrameT *DepthFrame::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline DepthFrameT *DepthFrame::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<DepthFrameT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void DepthFrame::UnPackTo(DepthFrameT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void DepthFrame::UnPackTo(DepthFrameT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -2127,18 +2137,18 @@ inline void DepthFrame::UnPackTo(DepthFrameT *_o, const flatbuffers::resolver_fu
   { auto _e = parent_frame_id(); if (_e) _o->parent_frame_id = _e->str(); }
   { auto _e = width(); _o->width = _e; }
   { auto _e = height(); _o->height = _e; }
-  { auto _e = data_mm(); if (_e) { _o->data_mm.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->data_mm[_i] = _e->Get(_i); } } }
+  { auto _e = data_mm(); if (_e) { _o->data_mm.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->data_mm[_i] = _e->Get(_i); } } else { _o->data_mm.resize(0); } }
   { auto _e = frame_id(); _o->frame_id = _e; }
 }
 
-inline flatbuffers::Offset<DepthFrame> DepthFrame::Pack(flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateDepthFrame(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<DepthFrame> CreateDepthFrame(::flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return DepthFrame::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<DepthFrame> CreateDepthFrame(flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<DepthFrame> DepthFrame::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const DepthFrameT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const DepthFrameT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const DepthFrameT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _sim_time_sec = _o->sim_time_sec;
   auto _sim_time_nsec = _o->sim_time_nsec;
@@ -2161,13 +2171,13 @@ inline flatbuffers::Offset<DepthFrame> CreateDepthFrame(flatbuffers::FlatBufferB
       _frame_id);
 }
 
-inline LidarFrameT *LidarFrame::UnPack(const flatbuffers::resolver_function_t *_resolver) const {
+inline LidarFrameT *LidarFrame::UnPack(const ::flatbuffers::resolver_function_t *_resolver) const {
   auto _o = std::make_unique<LidarFrameT>();
   UnPackTo(_o.get(), _resolver);
   return _o.release();
 }
 
-inline void LidarFrame::UnPackTo(LidarFrameT *_o, const flatbuffers::resolver_function_t *_resolver) const {
+inline void LidarFrame::UnPackTo(LidarFrameT *_o, const ::flatbuffers::resolver_function_t *_resolver) const {
   (void)_o;
   (void)_resolver;
   { auto _e = entity_id(); _o->entity_id = _e; }
@@ -2175,18 +2185,18 @@ inline void LidarFrame::UnPackTo(LidarFrameT *_o, const flatbuffers::resolver_fu
   { auto _e = sim_time_nsec(); _o->sim_time_nsec = _e; }
   { auto _e = topic_name(); if (_e) _o->topic_name = _e->str(); }
   { auto _e = parent_frame_id(); if (_e) _o->parent_frame_id = _e->str(); }
-  { auto _e = points_xyzi(); if (_e) { _o->points_xyzi.resize(_e->size()); for (flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->points_xyzi[_i] = _e->Get(_i); } } }
+  { auto _e = points_xyzi(); if (_e) { _o->points_xyzi.resize(_e->size()); for (::flatbuffers::uoffset_t _i = 0; _i < _e->size(); _i++) { _o->points_xyzi[_i] = _e->Get(_i); } } else { _o->points_xyzi.resize(0); } }
   { auto _e = frame_id(); _o->frame_id = _e; }
 }
 
-inline flatbuffers::Offset<LidarFrame> LidarFrame::Pack(flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT* _o, const flatbuffers::rehasher_function_t *_rehasher) {
-  return CreateLidarFrame(_fbb, _o, _rehasher);
+inline ::flatbuffers::Offset<LidarFrame> CreateLidarFrame(::flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT *_o, const ::flatbuffers::rehasher_function_t *_rehasher) {
+  return LidarFrame::Pack(_fbb, _o, _rehasher);
 }
 
-inline flatbuffers::Offset<LidarFrame> CreateLidarFrame(flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT *_o, const flatbuffers::rehasher_function_t *_rehasher) {
+inline ::flatbuffers::Offset<LidarFrame> LidarFrame::Pack(::flatbuffers::FlatBufferBuilder &_fbb, const LidarFrameT* _o, const ::flatbuffers::rehasher_function_t *_rehasher) {
   (void)_rehasher;
   (void)_o;
-  struct _VectorArgs { flatbuffers::FlatBufferBuilder *__fbb; const LidarFrameT* __o; const flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
+  struct _VectorArgs { ::flatbuffers::FlatBufferBuilder *__fbb; const LidarFrameT* __o; const ::flatbuffers::rehasher_function_t *__rehasher; } _va = { &_fbb, _o, _rehasher}; (void)_va;
   auto _entity_id = _o->entity_id;
   auto _sim_time_sec = _o->sim_time_sec;
   auto _sim_time_nsec = _o->sim_time_nsec;
@@ -2206,44 +2216,46 @@ inline flatbuffers::Offset<LidarFrame> CreateLidarFrame(flatbuffers::FlatBufferB
 }
 
 inline const scene::SceneUpdate *GetSceneUpdate(const void *buf) {
-  return flatbuffers::GetRoot<scene::SceneUpdate>(buf);
+  return ::flatbuffers::GetRoot<scene::SceneUpdate>(buf);
 }
 
 inline const scene::SceneUpdate *GetSizePrefixedSceneUpdate(const void *buf) {
-  return flatbuffers::GetSizePrefixedRoot<scene::SceneUpdate>(buf);
+  return ::flatbuffers::GetSizePrefixedRoot<scene::SceneUpdate>(buf);
 }
 
+template <bool B = false>
 inline bool VerifySceneUpdateBuffer(
-    flatbuffers::Verifier &verifier) {
-  return verifier.VerifyBuffer<scene::SceneUpdate>(nullptr);
+    ::flatbuffers::VerifierTemplate<B> &verifier) {
+  return verifier.template VerifyBuffer<scene::SceneUpdate>(nullptr);
 }
 
+template <bool B = false>
 inline bool VerifySizePrefixedSceneUpdateBuffer(
-    flatbuffers::Verifier &verifier) {
-  return verifier.VerifySizePrefixedBuffer<scene::SceneUpdate>(nullptr);
+    ::flatbuffers::VerifierTemplate<B> &verifier) {
+  return verifier.template VerifySizePrefixedBuffer<scene::SceneUpdate>(nullptr);
 }
 
 inline void FinishSceneUpdateBuffer(
-    flatbuffers::FlatBufferBuilder &fbb,
-    flatbuffers::Offset<scene::SceneUpdate> root) {
+    ::flatbuffers::FlatBufferBuilder &fbb,
+    ::flatbuffers::Offset<scene::SceneUpdate> root) {
   fbb.Finish(root);
 }
 
 inline void FinishSizePrefixedSceneUpdateBuffer(
-    flatbuffers::FlatBufferBuilder &fbb,
-    flatbuffers::Offset<scene::SceneUpdate> root) {
+    ::flatbuffers::FlatBufferBuilder &fbb,
+    ::flatbuffers::Offset<scene::SceneUpdate> root) {
   fbb.FinishSizePrefixed(root);
 }
 
 inline std::unique_ptr<scene::SceneUpdateT> UnPackSceneUpdate(
     const void *buf,
-    const flatbuffers::resolver_function_t *res = nullptr) {
+    const ::flatbuffers::resolver_function_t *res = nullptr) {
   return std::unique_ptr<scene::SceneUpdateT>(GetSceneUpdate(buf)->UnPack(res));
 }
 
 inline std::unique_ptr<scene::SceneUpdateT> UnPackSizePrefixedSceneUpdate(
     const void *buf,
-    const flatbuffers::resolver_function_t *res = nullptr) {
+    const ::flatbuffers::resolver_function_t *res = nullptr) {
   return std::unique_ptr<scene::SceneUpdateT>(GetSizePrefixedSceneUpdate(buf)->UnPack(res));
 }
 

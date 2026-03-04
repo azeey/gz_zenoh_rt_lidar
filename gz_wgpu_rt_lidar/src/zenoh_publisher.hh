@@ -18,7 +18,7 @@
 #pragma once
 
 #include <flatbuffers/flatbuffers.h>
-#include </usr/include/zenoh.h>
+#include <zenoh.h>
 
 #ifndef ZENOH_C_MAJOR
 #error "ZENOH_C_MAJOR is not defined. Unexpected Zenoh header layout."

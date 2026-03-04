@@ -93,13 +93,15 @@ async fn get_adapter_with_capabilities_or_from_env(
             );
         adapter
     } else {
-        let adapters = instance.enumerate_adapters(Backends::all());
+        let adapters = instance.enumerate_adapters(Backends::all()).await;
 
         let mut chosen_adapter = None;
         for adapter in adapters {
             let required_features = *required_features;
             let adapter_features = adapter.features();
+            println!("Checking adapter: {:?}", adapter.get_info().name);
             if !adapter_features.contains(required_features) {
+                println!("Missing features: {:?}", required_features - adapter_features);
                 continue;
             } else {
                 chosen_adapter = Some(adapter);
@@ -115,8 +117,7 @@ pub async fn get_raytracing_gpu(instance: &wgpu::Instance) -> (Adapter, Device, 
     let required_features = wgpu::Features::TEXTURE_BINDING_ARRAY
         | wgpu::Features::STORAGE_RESOURCE_BINDING_ARRAY
         | wgpu::Features::VERTEX_WRITABLE_STORAGE
-        | wgpu::Features::EXPERIMENTAL_RAY_QUERY
-        | wgpu::Features::EXPERIMENTAL_RAY_TRACING_ACCELERATION_STRUCTURE;
+        | wgpu::Features::EXPERIMENTAL_RAY_QUERY;
     let required_downlevel_capabilities = wgpu::DownlevelCapabilities::default();
     let adapter = get_adapter_with_capabilities_or_from_env(
         instance,
@@ -125,18 +126,22 @@ pub async fn get_raytracing_gpu(instance: &wgpu::Instance) -> (Adapter, Device, 
     )
     .await;
 
-    let Ok((device, queue)) = adapter
-        .request_device(&wgpu::DeviceDescriptor {
-            label: None,
-            required_features,
-            required_limits: wgpu::Limits::default()
-                .using_minimum_supported_acceleration_structure_values(),
-            memory_hints: wgpu::MemoryHints::MemoryUsage,
-            trace: wgpu::Trace::Off,
-        })
+    let (device, queue) = match adapter
+        .request_device(
+            &wgpu::DeviceDescriptor {
+                label: None,
+                required_features,
+                experimental_features: unsafe { wgpu::ExperimentalFeatures::enabled() },
+                required_limits: wgpu::Limits::default()
+                    .using_minimum_supported_acceleration_structure_values(),
+                memory_hints: wgpu::MemoryHints::MemoryUsage,
+                trace: wgpu::Trace::Off,
+            }
+        )
         .await
-    else {
-        panic!("Failed to create device");
+    {
+        Ok(res) => res,
+        Err(e) => panic!("Failed to create device: {:?}", e),
     };
     println!("Using {device:?}");
     (adapter, device, queue)

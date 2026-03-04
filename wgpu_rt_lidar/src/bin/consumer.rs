@@ -115,7 +115,7 @@ impl SceneState {
 
 /// Convert FlatBuffers vertex array to wgpu_rt_lidar Vertex
 #[inline]
-fn convert_vertices(vertices: &[scene::Vertex]) -> Vec<Vertex> {
+fn convert_vertices(vertices: flatbuffers::Vector<'_, scene::Vertex>) -> Vec<Vertex> {
     vertices
         .iter()
         .map(|v| wgpu_rt_lidar::vertex([v.x(), v.y(), v.z()]))
