@@ -27,6 +27,7 @@
 #include <gz/sim/System.hh>
 #include <gz/sim/Util.hh>
 
+#include <future>
 #include <memory>
 #include <unordered_map>
 #include <utility>
@@ -64,6 +65,7 @@ public: void RemoveSensorEntities(const gz::sim::EntityComponentManager & _ecm);
 private:
     std::unique_ptr < RTManager > rtManager;
     std::unordered_map < gz::sim::Entity, std::shared_ptr < rtsensor::RtSensor >> entitySensorMap;
+    std::future<void> waitFuture;
 
   };
 
@@ -161,7 +163,7 @@ private:
         RTManager::RenderJob job;
         job.entityId = entityId;
         job.sensor = sensor;
-        job.sensorWorldPose = gz::sim::worldPose(sensor->ParentEntity(), _ecm);
+        job.sensorWorldPose = gz::sim::worldPose(entityId, _ecm);
         job.updateInfo = _info;
 
         auto parentNameComp = _ecm.Component < gz::sim::components::Name > (sensor->ParentEntity());
@@ -173,23 +175,31 @@ private:
     }
 
     if (shouldUpdate) {
-      auto [frameId, expectedResults] = this->rtManager->UpdateTransforms(_ecm);
+      if (this->waitFuture.valid()) {
+        this->waitFuture.wait();
+      }
+
+      auto update_res = this->rtManager->UpdateTransforms(_ecm);
+      uint64_t frameId = update_res.first;
+      uint32_t expectedResults = update_res.second;
 
       if (expectedResults > 0) {
-        bool ok = this->rtManager->WaitForFrame(frameId, expectedResults, 200);
-        auto rt_us = this->rtManager->GetLastRoundTripUs();
+        this->waitFuture = std::async(std::launch::async, [this, frameId, expectedResults]() {
+          bool ok = this->rtManager->WaitForFrame(frameId, expectedResults, 200);
+          auto rt_us = this->rtManager->GetLastRoundTripUs();
 
-        if (ok) {
-          gzmsg << "[RT] frame=" << frameId
-                << " round-trip=" << rt_us << "us"
-                << " (" << (rt_us / 1000.0) << "ms)"
-                << " avg=" << this->rtManager->GetAverageRoundTripUs() / 1000.0 << "ms"
-                << std::endl;
-        } else {
-          gzwarn << "[RT] frame=" << frameId
-                 << " TIMEOUT waiting for " << expectedResults
-                 << " result(s)" << std::endl;
-        }
+          if (ok) {
+            gzmsg << "[RT] frame=" << frameId
+                  << " round-trip=" << rt_us << "us"
+                  << " (" << (rt_us / 1000.0) << "ms)"
+                  << " avg=" << this->rtManager->GetAverageRoundTripUs() / 1000.0 << "ms"
+                  << std::endl;
+          } else {
+            gzwarn << "[RT] frame=" << frameId
+                   << " TIMEOUT waiting for " << expectedResults
+                   << " result(s)" << std::endl;
+          }
+        });
       }
     }
   }
